@@ -41,17 +41,21 @@ class LoginActivity : AppCompatActivity() {
         )
     }
 
-    public fun loginSuccess(responseCode:Int,tokenStruct: TokenData?)
+    public fun loginSuccess(responseCode:Int,tokenData: TokenData?)
     {
 
-        Log.d("monscript", ""+responseCode)
         if (responseCode == 200 ) {
-            val token = tokenStruct?.token
+            val token = tokenData?.token
+            //stockage du token localement
+            val sharedPref = getSharedPreferences("APP_PREF", MODE_PRIVATE)
+            sharedPref.edit().putString("TOKEN", token).apply()
+
             val intent = Intent(this, OrdersActivity::class.java)
-            intent.putExtra("TOKEN", token)
+
             startActivity(intent)
 
 
         }
     }
+
 }

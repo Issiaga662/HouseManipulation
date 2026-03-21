@@ -21,6 +21,8 @@
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
+        <activity android:name="com.example.androidtp2.DevicesActivity"
+            android:exported="false" />
         <activity
             android:name=".LoginActivity"
             android:exported="true">
